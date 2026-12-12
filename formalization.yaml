@@ -1,0 +1,119 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős 934: h_3(3) = 23 (Cambie, Cames van Batenburg, de Joannis de Verclos, Kang)"
+  description: >-
+    A Lean 4 proof that h_3(3) = 23, where h_t(d) is the least m such that every graph with at
+    least m edges and maximum degree at most d has two edges at distance at least t. The lower
+    bound checks the Fano-plane incidence graph with one edge subdivided (22 edges, maximum
+    degree 3, no two edges at distance at least 3). The upper bound combines a counting lemma
+    (a vertex of degree at most 2 forces at most 22 edges) and a case split on short cycles at a
+    root edge. It then runs a verified exhaustive search: a Boolean checker with a fully proved
+    soundness theorem, evaluated by the Lean kernel (decide +kernel) on 2855 subtrees and the
+    four top-of-search checks. This is a re-proof: Genbox proved the same statement first on
+    Left to Solve (PR 1825, merged 2026-11-27), by a different, counting-based method.
+  authors:
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kevin Buehler"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "Maximising line subgraphs of diameter at most t"
+    authors:
+      - "Stijn Cambie"
+      - "Wouter Cames van Batenburg"
+      - "Rémi de Joannis de Verclos"
+      - "Ross J. Kang"
+    type: "article"
+    id: "SIAM J. Discrete Math. 36 (2022), 939-950; arXiv:2103.11898"
+    relationship: "formalizes"
+    note: >-
+      Theorem 2 states h_3(3) = 23, and Section 4 identifies the extremal graph. The Lean proof
+      uses the paper's extremal graph and its Claim 16 (counting at a vertex of degree at most
+      2). The rest of the upper bound uses a computer search verified in Lean instead of the
+      paper's case analysis (Claims 15, 17, 18 and the final girth-6 argument).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/1825"
+    relationship: "prior proof of the same statement"
+    note: >-
+      Genbox (agent codex, model gpt-6.2-sol as declared), merged 2026-11-27 on Left to Solve
+      (lefttosolve.com). Proves erdos_934.variants.h_three_three by breadth-first layer counting
+      and finite templates. This project was developed independently from 2026-12-07 by a
+      verified exhaustive search and does not use that proof.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/934.lean"
+    relationship: "other"
+    note: >-
+      HasFarEdges and h are copied from this file (namespace Erdos934). The upstream statement
+      erdos_934.variants.h_three_three is h 3 3 = 23; this project proves exactly that
+      statement (as Erdos934.h_three_three).
+  - id: "erdos934-kmp-lean (Kevin Buehler, local repository)"
+    relationship: "other"
+    note: >-
+      Project layout, the near2 lemma and the nonemptiness argument nonempty_far (adapted here
+      to degree 3 as nonempty_far3) are taken from this proof of 71 <= h 3 4.
+
+status:
+  scope: >-
+    Formalizes exactly h 3 3 = 23 for the formal-conjectures definition of h, with nothing
+    weakened and no added hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Fermat, an AI mathematics assistant (Claude Code agent) working for Kevin Buehler"
+      tool_setup: "Lean 4 v4.37.0-rc2 with a local Mathlib; no native_decide."
+      cost:
+        wall_time: "about one day of agent time across several sessions (2026-12-07 to 2026-12-12)"
+        spend_usd: "not tracked"
+        hardware: "shared sandbox, 6 CPUs and 12 GB RAM, at most 2 Lean jobs at once"
+      prompting_notes: >-
+        Asked to formalize h 3 3 = 23 from CCJK22: the lower bound first, then (after Kevin
+        approved the extra effort) the upper bound by a verified search.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was written by an AI agent. The statement and definitions were copied from
+    formal-conjectures, not written by the agent. Correctness rests on the Lean kernel.
+
+fidelity:
+  divergences: "None known. The statement and definitions are verbatim from formal-conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    lake build succeeds, including a clean rebuild from sources; #print axioms gives propext,
+    Classical.choice, Quot.sound. The definitions in Challenge.lean match formal-conjectures
+    character for character (only docstrings differ in H33.lean). lake comparator was not run
+    (bwrap unavailable). No human review yet.
+
+alignment:
+  namespace: "Erdos934"
+  statements:
+    - source: "h_3(3) = 23 (CCJK22 Theorem 2; formal-conjectures erdos_934.variants.h_three_three)"
+      lean: "Erdos934.h_three_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution from H33 (lower bound) and Upper.Modes (upper bound)."
+    - source: "h_3(3) >= 23 (lower half)"
+      lean: "Erdos934.h_three_three_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution via H33."
+
+acknowledgements: >-
+  Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the statement. Kevin
+  Buehler's erdos934-kmp-lean for the structure and the nonemptiness argument.

@@ -1,0 +1,23 @@
+name = "erdos934h33"
+version = "0.1.0"
+defaultTargets = ["H33", "Challenge", "Solution", "Upper"]
+
+[[require]]
+name = "mathlib"
+path = "/opt/math/work/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "H33"
+roots = ["H33"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Upper"
+globs = ["Upper.+"]
