@@ -1,4 +1,11 @@
-import Upper.Split
+module
+
+import all Upper.Bits
+import all Upper.Branch
+import all Upper.Check
+import all Upper.Count
+import all Upper.Main
+import all Upper.Split
 open Erdos934.Upper
 
 /-! Computes the split of each search mode into subtrees of at most `B` nodes (generator input). -/
@@ -11,7 +18,7 @@ partial def front (mode B : ℕ) (p : List ℕ) : List (List ℕ × ℕ) :=
   ((List.range (branches s).length).filter
     (fun i => !childBad mode s ((branches s).getD i []))).flatMap fun i => front mode B (i :: p)
 
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
   let B := args.headD "400" |>.toNat!
   for m in [2, 3, 4, 5] do
     for (p, c) in front m B [] do

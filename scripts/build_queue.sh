@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build the given leaf modules one after another, logging wall time per module.
 # Usage: build_queue.sh LOG MOD1 MOD2 ...
-export PATH=/opt/math/elan/bin:$PATH
+# Needs `lake` on PATH (install via elan); falls back to the default elan location.
+command -v lake >/dev/null 2>&1 || export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 log=$1; shift
 for m in "$@"; do

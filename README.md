@@ -43,10 +43,23 @@ distance at least 3.
 
 ## Build
 
-`lakefile.toml` points Mathlib at a local path (toolchain `leanprover/lean4:v4.37.0-rc2`). Run
-`lake build && lake env lean AxCheck.lean`. Kernel checking uses up to about
-3.6 GB per Lean process for a leaf file and 4.7 GB for a `TopM` file. `scripts/build_queue.sh` builds leaf modules one queue at a time.
-`lake comparator` (`scripts/verify-comparator.sh`) needs `bwrap`, which is not available here.
+Toolchain `leanprover/lean4:v4.37.0-rc2` (`lean-toolchain`). Mathlib is pinned to commit
+`0c200c9b54fe785fbaeea52be8f47c60245788bc` (tag `v4.37.0-rc2`) in `lakefile.toml` and
+`lake-manifest.json`. With `elan` installed:
+
+```
+lake exe cache get          # optional: prebuilt Mathlib oleans
+lake build
+lake env lean AxCheck.lean  # prints the statements and their axioms
+```
+
+`AxCheck.lean` should report only `propext`, `Classical.choice` and `Quot.sound` for
+`Erdos934.h_three_three` and `Erdos934.h_three_three_lower`. Kernel checking uses up to about
+3.6 GB per Lean process for a leaf file and 4.7 GB for a `TopM` file, so limit parallel jobs
+on small machines (for example `scripts/build_queue.sh` builds leaf modules one at a time; it
+needs `lake` on `PATH`). `lake env lean --run scripts/Frontier.lean 400` regenerates
+`work/front400.txt`, the input of `scripts/gen_leaves.py`; it is not part of the proof.
+`lake comparator` (`scripts/verify-comparator.sh`) needs `bwrap`.
 
 `search/` holds Fermat's earlier stand-alone C search, used only for estimates.
 
